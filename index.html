@@ -3,10 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<title>ぼうグラフと表1</title>
+<title>ぼうグラフと表13</title>
 <!--
   ============================================================
-  ぼうグラフと表1（3年算数・2026-12-01）
+  ぼうグラフと表13（3年算数・2026-12-06）
+  ・13：「表」の タブ（fd1〜fd4）を 消した。テストの練習の 大問4①②も 消した（6問）
+  ・12：小タブを 3つ 足した。正の字「正の字で数える」（fa3）・グラフを読む「ちがい」（fb6）・「横向きのグラフ」（fb7）
+  ・11：「人数を読む」の ヒントで めもりの 赤い 数を 出さない。「いちばん多い・少ない」の 赤い 点線は 答えの ぼう だけ。グラフの 表題を グラフの まん中に そろえた
+  ・10：「1めもり」の ヒントの 図の 横幅を、グラフの マス 1つぶん（28px）に した
+  ・9：「1めもり」の ヒントの 図の 横幅を グラフと 同じに した。「5めもり ＝ 10人」を 図から はなした
+  ・8：「1めもり」の ヒント：グラフの 中の 1〜5 の 数を なくした。5めもり ぶんを 取り出した 図を 右下に 出し、その 上に「5めもり ＝ 10人」（L.side・#bun-piece）
+  ・7：「グラフを読む」の グラフも 大きく した（1列 56px・1めもり 23px）。大きい グラフの 表題を 大きく、単位を 上に（10と はなした）
+  ・6：「グラフをかく」の グラフを 大きく した（1列 64px・1めもり 24px）。右の らんを なくし、えらぶボタンは 表の 下、
+        ヒントの 式は 指示の らんの 右に 重ねて 出す（L.layout = 'draw'）
+  ・5：グラフの 表題と 右の 問題文の あいだを 広げた（表題も グラフの 幅に 入れる・グラフが ある ときの すき間 14px → 28px）
+  ・4：答えを 入れてから 0.5秒 あけて 正誤判定（▢は 数を ぜんぶ 入れてから・えらぶ・ぼうを かく）。JUDGE_MS
+  ・3：正の字の 下の「5」を 出さない ように した（全タブ）
+  ・2：入力するたびに 表・式の 場所が ぶれないように した（右の らんの 幅と 上の 位置を 1問の あいだ 固定・指示の らんの 高さを 固定）
   もとにしたもの：計算アプリ_ひな形4.html（← 分数÷分数3.html）
   ・タブ：正の字（正の字を数字に・表にまとめる）／グラフを読む（1めもり・人数・多い少ない・何分の一）／
           グラフをかく（ぼうをかく・しあげる）／表（合計・何を表す・表を読む）
@@ -338,7 +351,7 @@
     #bun-panel {
         display: none;
         flex-direction: row;      /* ぼうグラフと表：左に 図（表・グラフ）、右に 問題文・式・えらぶボタン */
-        align-items: center;
+        align-items: flex-start;  /* 2：上の 位置は bunPaint で 1問の あいだ 固定（中身が ふえても ぶれない） */
         justify-content: center;
         gap: 22px;
         padding: 20px 26px;
@@ -563,14 +576,16 @@
 
     /* ===== ぼうグラフと表：板の 中の ならび ===== */
     #bun-main { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; min-width: 0; }
-    #bun-fig { display: flex; gap: 14px; align-items: flex-start; }
+    #bun-fig { display: flex; gap: 10px; align-items: flex-start; }
     #bun-fig:empty { display: none; }
-    #bun-panel.has-fig #bun-main { max-width: 250px; min-width: 170px; }
+    #bun-panel.has-fig #bun-main { flex: 0 0 auto; }   /* 2：幅は bunPaint で 1問の あいだ 固定（L.mainW） */
+    #bun-panel.has-fig { gap: 14px; padding-left: 16px; padding-right: 16px; }   /* 2：1024px の 画面でも 板が はみ出さない ように すき間を つめた */
+    #bun-panel.has-fig:has(.bg) { gap: 28px; }   /* 5：ぼうグラフが ある ときは、表題と 右の 問題文の あいだを 広げる */   /* 2：1024px の 画面でも 板が はみ出さない ように すき間を つめた */
     #bun-panel.has-fig #bun-q { font-size: 1.15rem; line-height: 1.7; }
     #bun-panel.has-fig #bun-hint { flex-wrap: wrap; gap: 4px; line-height: 1.5; }
     #bun-panel.has-fig #bun-choices { grid-template-columns: repeat(2, minmax(100px, 1fr)); }
     #bun-panel.has-fig #bun-choices.one { grid-template-columns: 1fr; }
-    #bun-panel.has-fig .choice-btn { font-size: 1.2rem; padding: 6px 10px; gap: 8px; }
+    #bun-panel.has-fig .choice-btn { font-size: 1.1rem; padding: 6px 6px; gap: 6px; }
     #bun-panel.has-fig .choice-btn .lab { width: 28px; height: 28px; font-size: 0.95rem; }
     #bun-panel.has-fig .choice-btn.txt { white-space: normal; font-size: 1.05rem; }
 
@@ -591,12 +606,12 @@
     .tb-title.hl { outline: 3px solid #e53935; background: #ffebee; }
     .tb-unit { font-size: 0.9rem; margin-left: 8px; }
     .tb { border-collapse: collapse; background: #fff; font-size: 1rem; font-weight: bold; color: #333; }
-    .tb th, .tb td { border: 2px solid #90caf9; padding: 3px 8px; height: 30px; text-align: center; position: relative; white-space: nowrap; }
+    .tb th, .tb td { border: 2px solid #90caf9; padding: 3px 5px; height: 30px; text-align: center; position: relative; white-space: nowrap; }
     .tb th { background: #e3f2fd; }
     .tb td { font-size: 1.2rem; min-width: 46px; }
-    .tb td.sei-td { text-align: left; font-size: 1.1rem; padding: 4px 8px 15px; min-width: 70px; }
-    .tb td.lb { padding-left: 22px; }
-    .tb .fr-slot { height: 34px; min-width: 50px; font-size: 1.6rem; }
+    .tb td.sei-td { text-align: left; font-size: 1.1rem; padding: 4px 5px 15px; min-width: 56px; }
+    .tb td.lb { padding-left: 20px; }
+    .tb .fr-slot { height: 34px; min-width: 50px; font-size: 1.6rem; vertical-align: middle; }   /* 2：数を 入れても 行の 高さが かわらない */
     .tb .hl { background: #ffebee !important; box-shadow: inset 0 0 0 3px #e53935; }
     .tb-lab { position: absolute; left: 3px; top: 3px; width: 16px; height: 16px; box-sizing: border-box; border: 1.5px solid #555; border-radius: 50%; font-size: 0.65rem; line-height: 13px; text-align: center; color: #555; background: #fff; }
     .tb-labi { display: inline-flex; align-items: center; justify-content: center; width: 1.3em; height: 1.3em; box-sizing: border-box; border: 2px solid #555; border-radius: 50%; font-size: 0.8em; margin: 0 2px; vertical-align: middle; }
@@ -604,13 +619,16 @@
     .tb th.corner .c-t { position: absolute; right: 6px; top: 1px; font-size: 0.85rem; }
     .tb th.corner .c-b { position: absolute; left: 6px; bottom: 1px; font-size: 0.85rem; }
 
-    /* ぼうグラフ（1列 44px・1めもり 20px） */
+    /* ぼうグラフ（1列 40px・1めもり 20px） */
     .bg { display: flex; flex-direction: column; align-items: flex-start; }
-    .bg-head { display: flex; align-items: center; gap: 6px; height: 30px; }
+    .bg-head { display: flex; align-items: center; gap: 6px; height: 30px; align-self: stretch; }   /* 5：表題も グラフの 幅に 入れる（右の 問題文に かぶらない） */
     .bg-unit { width: 46px; text-align: center; font-weight: bold; font-size: 0.95rem; white-space: nowrap; }
-    .bg-title { font-weight: bold; font-size: 1.05rem; white-space: nowrap; }
+    .bg-title { font-weight: bold; font-size: 1.05rem; white-space: nowrap; flex: 1; text-align: center; margin-left: -6px; }   /* 11：表題を グラフの まん中に（単位の 右の 幅＝グラフの 幅） */
     .ph-u { display: inline-block; width: 1.3em; height: 1.2em; vertical-align: middle; box-sizing: border-box; border: 2px dashed #c4c4c4; border-radius: 4px; }
-    .ph-t { display: inline-block; width: 160px; height: 26px; vertical-align: middle; box-sizing: border-box; border: 2px dashed #c4c4c4; border-radius: 6px; }
+    .ph-t { display: inline-grid; height: 26px; padding: 0 4px; line-height: 22px; vertical-align: middle; box-sizing: border-box; border: 2px dashed #c4c4c4; border-radius: 6px; }
+    .ph-t > span { grid-area: 1 / 1; white-space: nowrap; }   /* 5：えらぶ 表題 ぜんぶを 同じ 場所に 重ねて、いちばん 長い 表題の 幅に する（入れても 幅が かわらない） */
+    .ph-t > .ph-in { visibility: hidden; }
+    .ph-t.done { border-color: transparent; }
     .ph-u.act, .ph-t.act { border-color: #ff9800; background: rgba(255, 152, 0, 0.12); }
     .bg-body { display: flex; }
     .bg-y { position: relative; width: 46px; }
@@ -620,22 +638,76 @@
     .bg-plot {
         position: relative; border: 2px solid #1e88e5; background-color: #fff;
         background-image: linear-gradient(to right, #bbdefb 1px, transparent 1px), linear-gradient(to top, #bbdefb 1px, transparent 1px);
-        background-size: 22px 100%, 100% 20px;
-        background-position: 11px 0, 0 0;
+        background-size: 20px 100%, 100% 20px;
+        background-position: 10px 0, 0 0;
     }
     .bg-plot.drawing { cursor: pointer; }
     .bg-hl { position: absolute; left: 0; right: 0; height: 0; border-top: 2px solid #64b5f6; transform: translateY(1px); }
-    .bg-bar { position: absolute; bottom: 0; width: 22px; box-sizing: border-box; background: #f8bbd0; border: 2px solid #ec407a; border-bottom: none; }
+    .bg-bar { position: absolute; bottom: 0; width: 20px; box-sizing: border-box; background: #f8bbd0; border: 2px solid #ec407a; border-bottom: none; }
     .bg-bar.yg { background: #dce775; border-color: #9e9d24; }
-    .bg-act { position: absolute; top: 0; bottom: 0; width: 44px; background: rgba(255, 152, 0, 0.13); }
-    .bg-prev { position: absolute; bottom: 0; width: 22px; height: 0; display: none; box-sizing: border-box; background: rgba(255, 152, 0, 0.35); border: 2px dashed #ff9800; border-bottom: none; pointer-events: none; }
+    .bg-act { position: absolute; top: 0; bottom: 0; width: 40px; background: rgba(255, 152, 0, 0.13); }
+    .bg-prev { position: absolute; bottom: 0; width: 20px; height: 0; display: none; box-sizing: border-box; background: rgba(255, 152, 0, 0.35); border: 2px dashed #ff9800; border-bottom: none; pointer-events: none; }
     .bg-top { position: absolute; left: 0; right: 0; height: 0; border-top: 2px dashed #e53935; transform: translateY(1px); pointer-events: none; }
-    .bg-val { position: absolute; width: 44px; text-align: center; color: #d32f2f; font-weight: bold; font-size: 1rem; line-height: 1; }
+    .bg-val { position: absolute; width: 40px; text-align: center; color: #d32f2f; font-weight: bold; font-size: 1rem; line-height: 1; }
     .bg-cnt { position: absolute; right: 2px; transform: translateY(50%); color: #d32f2f; font-weight: bold; font-size: 0.75rem; line-height: 1; background: #fff; }
     .bg-x { display: flex; }
-    .bg-xc { width: 44px; height: 78px; display: flex; justify-content: center; padding-top: 4px; box-sizing: border-box; }
+    .bg-xc { width: 40px; height: 78px; display: flex; justify-content: center; padding-top: 4px; box-sizing: border-box; }
     .bg-xt { writing-mode: vertical-rl; text-orientation: upright; font-weight: bold; font-size: 1rem; letter-spacing: -1px; }
 
+    /* 6：グラフを かく 問題（PC）：左に 表と えらぶボタン、右に 大きい グラフ（右の らんは なし） */
+    #bun-panel.lay-draw { display: grid !important; grid-template-columns: auto auto; grid-template-rows: auto 1fr; column-gap: 28px; row-gap: 12px;
+        align-content: center; justify-content: center; align-items: start; }
+    #bun-panel.lay-draw #bun-fig { display: contents; }
+    #bun-panel.lay-draw .tbw { grid-column: 1; grid-row: 1; justify-self: start; }
+    #bun-panel.lay-draw .bg { grid-column: 2; grid-row: 1 / span 2; }
+    #bun-panel.lay-draw #bun-main { grid-column: 1; grid-row: 2; width: 214px; }
+    #bun-panel.lay-draw #bun-hint { display: none !important; }
+    #bun-panel.lay-draw #bun-choices { row-gap: 8px; }
+    #bun-panel.lay-draw .choice-btn.txt { white-space: nowrap; font-size: 0.95rem; }
+    #bun-panel.lay-draw .tb td { font-size: 1.05rem; height: 24px; padding-top: 1px; padding-bottom: 1px; }
+    #bun-panel.lay-draw .tb th { height: 24px; padding-top: 1px; padding-bottom: 1px; }
+    #bun-panel.lay-draw .choice-btn { padding: 3px 6px; }
+    #bun-panel.lay-draw .choice-btn .lab { width: 24px; height: 24px; font-size: 0.85rem; }
+    .bg.big .bg-head { height: 42px; align-items: flex-start; }   /* 7：単位・表題を 上に そろえて、めもりの 10 と はなした（もとは 高さ 32px・まん中） */
+    .bg.big .bg-title { font-size: 1.45rem; line-height: 34px; }   /* 7：表題を 大きく（もとは 1.2rem） */
+    .bg.big .bg-unit { font-size: 1.15rem; line-height: 34px; }
+    .bg.big .ph-t { height: 34px; line-height: 30px; }
+    .bg.big .bg-xt { font-size: 1.1rem; }
+    .bg.big .bg-yl { font-size: 1.25rem; }
+    .bg.big .bg-yl.sm { font-size: 0.85rem; }
+    /* 8：1めもり の ヒント：5めもり ぶんを 取り出した 図（場所は はじめから 取ってある） */
+    #bun-piece { display: none; height: 168px; align-self: flex-end; margin-right: 0; }   /* 9：図が 広く なった ので 右に つめた・高さ 156 → 168px */
+    .pc { display: flex; flex-direction: column; align-items: center; gap: 22px; }   /* 9：「5めもり ＝ 10人」を 図から はなした（もとは 10px） */
+    .pc-lab { color: #d32f2f; font-weight: bold; font-size: 1.15rem; white-space: nowrap; }
+    .pc-body { display: flex; margin-left: -46px; }
+    .pc-y { position: relative; width: 46px; }
+    .pc-y span { position: absolute; right: 6px; transform: translateY(50%); font-weight: bold; font-size: 1.25rem; line-height: 1; }
+    .pc-plot { box-sizing: content-box; border: 2px solid #1e88e5; background-color: #fff;
+        background-image: linear-gradient(to top, #bbdefb 1px, transparent 1px); background-size: 100% 23px; }
+    /* 12：横向きの ぼうグラフ（fb7）。1めもり 22px・1行 40px（ぼうは その まん中 半分） */
+    .bh-y { display: flex; flex-direction: column; padding-top: 2px; box-sizing: border-box; }
+    .bh-cl { display: flex; align-items: center; justify-content: flex-end; padding-right: 6px; box-sizing: border-box; font-weight: bold; font-size: 1.1rem; white-space: nowrap; }
+    .bh-plot { position: relative; margin-right: 32px; border: 2px solid #1e88e5; background-color: #fff;
+        background-image: linear-gradient(to right, #bbdefb 1px, transparent 1px), linear-gradient(to bottom, #bbdefb 1px, transparent 1px); }
+    .bh-vl { position: absolute; top: 0; bottom: 0; width: 0; border-left: 2px solid #64b5f6; transform: translateX(-1px); }
+    .bh-bar { position: absolute; left: 0; box-sizing: border-box; background: #dce775; border: 2px solid #9e9d24; border-left: none; }
+    .bh-top { position: absolute; top: 0; bottom: 0; width: 0; border-left: 2px dashed #e53935; transform: translateX(-1px); pointer-events: none; }
+    .bh-val { position: absolute; display: flex; align-items: center; color: #d32f2f; font-weight: bold; font-size: 1rem; line-height: 1; }
+    .bh-x { position: relative; height: 48px; }
+    .bh-xl { position: absolute; top: 4px; transform: translateX(-50%); font-weight: bold; font-size: 1.25rem; line-height: 1; white-space: nowrap; }
+    .bh-unit { position: absolute; right: 0; top: 26px; font-weight: bold; font-size: 1.15rem; line-height: 1; white-space: nowrap; }
+    /* 12：正の字で 数える（fa3）：行を クリックして 1画 書く・右の らんの 下に いまの 人の カード */
+    .tally-on .tb tr + tr { cursor: pointer; }
+    .tally-on .tb tr + tr:hover th, .tally-on .tb tr + tr:hover td { background: #fff3e0; }
+    .tb tr.t-pick th, .tb tr.t-pick td { background: #ffe0b2 !important; }
+    .tl-card { box-sizing: border-box; border: 3px solid #ffb74d; border-radius: 14px; background: #fff8e1; padding: 8px 10px; text-align: center; }
+    .tl-no { font-size: 0.95rem; font-weight: bold; color: #6d4c41; }
+    .tl-name { font-size: 2rem; font-weight: bold; color: #333; line-height: 1.4; white-space: nowrap; }
+    #draw-hint { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); z-index: 30; background: #fff; border: 2px solid #ef9a9a;
+        border-radius: 12px; padding: 4px 14px; color: #d32f2f; font-size: 1.15rem; font-weight: bold; white-space: nowrap; box-shadow: 0 4px 14px rgba(0,0,0,0.15); }
+
+    /* 2：答えと 時間の 2行が 出ても 指示の らんの 高さが かわらない（板が 下に ずれない） */
+    @media (min-width: 601px) { #instruction { min-height: 4.6rem; } }
     @media (max-width: 600px) {
         #bun-panel { flex-direction: column; }
         #bun-fig { flex-wrap: wrap; justify-content: center; }
@@ -859,30 +931,26 @@
         <button class="tab-btn active" data-group="fa">正の字</button>
         <button class="tab-btn kake-tab" data-group="fb">グラフを読む</button>
         <button class="tab-btn word-tab" data-group="fc">グラフをかく</button>
-        <button class="tab-btn hyo-tab" data-group="fd">表</button>
     </div>
 
     <!-- 小タブ。data-mode が「モードの名前」（問題・手順・テストの練習は、この名前で見分ける）。ランダムは random-btn でピンク -->
     <div id="fa-sub" class="level-wrap">
         <button class="level-btn active" data-mode="fa1">正の字を数字に</button>
         <button class="level-btn" data-mode="fa2">表にまとめる</button>
+        <button class="level-btn" data-mode="fa3">正の字で数える</button>
     </div>
     <div id="fb-sub" class="level-wrap">
         <button class="level-btn active" data-mode="fb1">1めもり</button>
         <button class="level-btn" data-mode="fb2">人数を読む</button>
         <button class="level-btn" data-mode="fb3">いちばん多い・少ない</button>
         <button class="level-btn" data-mode="fb4">何分の一</button>
+        <button class="level-btn" data-mode="fb6">ちがい</button>
+        <button class="level-btn" data-mode="fb7">横向きのグラフ</button>
         <button class="level-btn random-btn" data-mode="fb5">ランダム</button>
     </div>
     <div id="fc-sub" class="level-wrap">
         <button class="level-btn active" data-mode="fc1">ぼうをかく</button>
         <button class="level-btn" data-mode="fc2">グラフをしあげる</button>
-    </div>
-    <div id="fd-sub" class="level-wrap">
-        <button class="level-btn active" data-mode="fd1">合計をもとめる</button>
-        <button class="level-btn" data-mode="fd2">何を表す</button>
-        <button class="level-btn" data-mode="fd3">表を読む</button>
-        <button class="level-btn random-btn" data-mode="fd4">ランダム</button>
     </div>
 
     <div id="instruction" class="header">読み込み中...</div>
@@ -897,6 +965,7 @@
                     <div id="bun-hint"></div>
                     <div id="bun-lines"></div>
                     <div id="bun-choices"></div>
+                    <div id="bun-piece"></div>   <!-- 8：L.side（1めもり の ヒントの 図） -->
                 </div>
             </div>
         </div>
@@ -958,7 +1027,7 @@
 let currentMode = 'fa1';
 
 // 上のタブ（data-group）と、その下に出す小タブの入れもの（id）
-const GROUP_SUB = { fa: 'fa-sub', fb: 'fb-sub', fc: 'fc-sub', fd: 'fd-sub' };
+const GROUP_SUB = { fa: 'fa-sub', fb: 'fb-sub', fc: 'fc-sub' };   // 13：表（fd）は 消した
 
 // 小タブを開いたときの「最初の1問」（見本問題）。'test' は テストと 同じ 問題
 const TAB_PROBLEM = {
@@ -970,9 +1039,9 @@ const TAB_PROBLEM = {
     'fb4': ['test'],
     'fc1': ['test'],               // すきなくだもの（1めもり 2人）
     'fc2': ['test'],               // すきな色と人数
-    'fd1': ['test'],               // 住んでいる町（3年生）
-    'fd2': ['test'],
-    'fd3': ['test']
+    'fa3': ['test'],               // 12：正の字で数える（チョコレート 5・グミ 4・クッキー 3・ラムネ 2）
+    'fb6': ['test'],               // 12：すりきずは ねんざより 何人 多い（18 − 6）
+    'fb7': ['test']                // 12：横向きの グラフ（すきなスポーツと人数）で なわとびの 人数
 };
 
 const rnd = (lo, hi) => lo + Math.floor(Math.random() * (hi - lo + 1));   // lo〜hi の整数
@@ -1092,7 +1161,7 @@ const seiOne = n => `<svg class="sei-svg" viewBox="0 0 22 25">${SEI_STROKES.slic
 // n を 正の字に。5 の まとまりの 下に 赤い「5」を 用意（ヒントの ときだけ 見える）
 function seiHtml(n, on) {
     let h = '', r = n;
-    while (r > 0) { const k = Math.min(5, r); h += `<span class="sei-g">${seiOne(k)}${k === 5 ? '<span class="sei-n">5</span>' : ''}</span>`; r -= k; }
+    while (r > 0) { const k = Math.min(5, r); h += `<span class="sei-g">${seiOne(k)}</span>`; r -= k; }   // 3：正の 下の「5」は 出さない
     return `<span class="sei${on ? ' on' : ''}">${h}</span>`;
 }
 // ヒント：正の字の 1〜5（見本）
@@ -1117,8 +1186,9 @@ const LB = c => `<span class="tb-labi">${c}</span>`;   // 文の 中の ○あ
 // ぼうグラフ（たて 10めもり。0・5・10めもりに 数）
 //   G：{ title, unit, cats, vals（数）, g（1めもり）, color（'yg'＝きみどり）, drawn（かいた めもりの数。かく問題）,
 //        act（いま かく 列）, yBox（5めもりの 数を 入れる ▢ の id）, unitHtml, titleHtml }
-const GW = 44, GH = 20, YW = 46;   // 1列の はば・1めもりの 高さ・左の 数の はば（px。CSS の .bg-plot と そろえる）
+const GW0 = 40, GH0 = 20, YW = 46;   // 6：ふつうの 大きさ（グラフごとに G.gw・G.gh で かえられる）   // 1列の はば・1めもりの 高さ・左の 数の はば（px。CSS の .bg-plot と そろえる）
 function graphHtml(G, s, M) {
+    const GW = G.gw || GW0, GH = G.gh || GH0;   // 6：グラフごとに 大きさを かえられる（G.gw・G.gh）
     const rows = 10, every = 5, n = G.cats.length, W = n * GW, H = rows * GH;
     let y = '', p = '';
     for (let i = 0; i <= rows; i++) {
@@ -1126,28 +1196,49 @@ function graphHtml(G, s, M) {
         if (i % every === 0) {
             if (i > 0 && i < rows) p += `<div class="bg-hl" style="bottom:${b}px"></div>`;
             y += `<span class="bg-yl" style="bottom:${b}px">${(G.yBox && i === every) ? slotHtml(G.yBox) : i * G.g}</span>`;
-        } else if (M.yall) y += `<span class="bg-yl sm" style="bottom:${b}px">${i * G.g}</span>`;
-        if (M.count && i >= 1 && i <= every) p += `<span class="bg-cnt" style="bottom:${b}px">${i}</span>`;
+        } else if (M.yall) y += `<span class="bg-yl sm" style="bottom:${b}px">${i * G.g}</span>`;   // 8：めもりの 1〜5 の 数（count）は なくした
     }
     const tops = M.tops === 'all' ? G.cats.map((c, k) => k) : (M.tops || []);
     G.cats.forEach((c, k) => {
         const v = G.drawn ? G.drawn[k] : G.vals[k] / G.g;   // めもりの 数
         const x = k * GW;
-        if (G.act === k) p += `<div class="bg-act" style="left:${x}px"></div><div class="bg-prev" style="left:${x + GW / 4}px"></div>`;
-        if (v) p += `<div class="bg-bar ${G.color || ''}" style="left:${x + GW / 4}px;height:${v * GH}px"></div>`;
+        if (G.act === k) p += `<div class="bg-act" style="left:${x}px;width:${GW}px"></div><div class="bg-prev" style="left:${x + GW / 4}px;width:${GW / 2}px"></div>`;
+        if (v) p += `<div class="bg-bar ${G.color || ''}" style="left:${x + GW / 4}px;width:${GW / 2}px;height:${v * GH}px"></div>`;
         if (v && tops.includes(k)) p += `<div class="bg-top" style="bottom:${v * GH}px"></div>`;
-        if (M.vals && M.vals.includes(k)) p += `<span class="bg-val" style="left:${x}px;bottom:${v * GH + 3}px">${G.vals[k]}</span>`;
+        if (M.vals && M.vals.includes(k)) p += `<span class="bg-val" style="left:${x}px;width:${GW}px;bottom:${v * GH + 3}px">${G.vals[k]}</span>`;
     });
-    const xl = G.cats.map(c => `<span class="bg-xc"><span class="bg-xt">${c}</span></span>`).join('');
-    return `<div class="bg"><div class="bg-head"><span class="bg-unit">${G.unitHtml || `（${G.unit}）`}</span>` +
+    const xl = G.cats.map(c => `<span class="bg-xc" style="width:${GW}px"><span class="bg-xt">${c}</span></span>`).join('');
+    return `<div class="bg${G.big ? ' big' : ''}"><div class="bg-head"><span class="bg-unit">${G.unitHtml || `（${G.unit}）`}</span>` +
         `<span class="bg-title">${G.titleHtml !== undefined ? G.titleHtml : G.title}</span></div>` +
         `<div class="bg-body"><div class="bg-y" style="height:${H}px">${y}</div>` +
-        `<div class="bg-plot${G.act != null ? ' drawing' : ''}" data-cols="${n}" data-rows="${rows}" style="width:${W}px;height:${H}px">${p}</div></div>` +
+        `<div class="bg-plot${G.act != null ? ' drawing' : ''}" data-cols="${n}" data-rows="${rows}" data-gh="${GH}" style="width:${W}px;height:${H}px;` +
+        `background-size:${GW / 2}px 100%, 100% ${GH}px;background-position:${GW / 4}px 0, 0 0">${p}</div></div>` +
         `<div class="bg-x" style="margin-left:${YW}px">${xl}</div></div>`;
 }
 
 // ぼうを かく 手順：{ col（列）, cells（めもりの 数）, kind, msg, box, mark }
 function addBar(L, b) { L.steps.push({ bar: b }); return L.steps.length - 1; }
+
+// 12：横向きの ぼうグラフ（横 10めもり。0・5・10めもりに 数）。M：tops（ぼうの はしに 点線）・vals（ぼうの 右に 数）
+const HGW = 22, HRH = 40, HYW = 76;   // 1めもりの 横はば・1行の 高さ・左の ことばの はば（px）
+function hGraphHtml(G, s, M) {
+    const cols = 10, n = G.cats.length, W = cols * HGW, H = n * HRH;
+    const tops = M.tops || [];
+    let p = '', lab = '', xl = '';
+    p += `<div class="bh-vl" style="left:${5 * HGW}px"></div>`;
+    [0, 5, 10].forEach(i => { xl += `<span class="bh-xl" style="left:${i * HGW}px">${i * G.g}</span>`; });
+    G.cats.forEach((c, k) => {
+        const v = G.vals[k] / G.g, y = k * HRH;
+        lab += `<span class="bh-cl" style="height:${HRH}px">${c}</span>`;
+        p += `<div class="bh-bar" style="top:${y + HRH / 4}px;height:${HRH / 2}px;width:${v * HGW}px"></div>`;
+        if (tops.includes(k)) p += `<div class="bh-top" style="left:${v * HGW}px"></div>`;
+        if (M.vals && M.vals.includes(k)) p += `<span class="bh-val" style="left:${v * HGW + 5}px;top:${y}px;height:${HRH}px">${G.vals[k]}</span>`;
+    });
+    return `<div class="bg big"><div class="bg-head" style="align-self:flex-start;margin-left:${HYW}px;width:${W + 4}px"><span class="bg-title" style="margin-left:0">${G.title}</span></div>` +
+        `<div class="bg-body"><div class="bh-y" style="width:${HYW}px">${lab}</div>` +
+        `<div class="bh-plot" style="width:${W}px;height:${H}px;background-size:${HGW}px 100%, 100% ${HRH / 2}px;background-position:0 0, 0 ${HRH / 4}px">${p}</div></div>` +
+        `<div class="bh-x" style="margin-left:${HYW + 2}px;width:${W}px">${xl}<span class="bh-unit">（${G.unit}）</span></div></div>`;
+}
 
 // グラフの 題材（ことばは たて書きで 4文字まで）
 const THEMES = [
@@ -1183,6 +1274,8 @@ function drawTable(G, M) {
 function mkDraw(G, full) {
     const L = bunNew();
     L.useBox = true;
+    L.mainW = 148;   // 5：すき間を 広げた ぶん せまく（もとは 160）
+    L.layout = 'draw';   // 6：グラフを 大きく（右の らんは なし。えらぶボタンは 表の 下・ヒントの 式は 指示の らんの 右）
     L.drawn = G.cats.map(() => 0);
     const box = `1めもり　＝　${G.g}${G.unit}`;
     let kU = -1, kT = -1, first = 0;
@@ -1197,17 +1290,19 @@ function mkDraw(G, full) {
         addBar(L, { col: k, cells: G.vals[k] / G.g, kind: 'kaku', msg: `${G.cats[k]}の ぼうを かきましょう。`, box: box, mark: { yall: true, row: k } });
     if (full) {
         const to = shuffle([G.title, 'ぼうグラフ', `${G.cats[0]}と${G.cats[1]}`]);
+        L.titleOpts = to;
         kT = addChoice(L, { opts: to, expect: to.indexOf(G.title), kind: 'kaku', cols: 1, txt: true, msg: '□に 表題を えらびましょう。', box: '表の 題', mark: { title: true } });
     }
     L.fig = (s, M) => {
         const fin = s.type === 'finish';
         const passed = k => k < 0 || fin || state > L.stepStart[k];
         const act = k => k >= 0 && !fin && state === L.stepStart[k];
-        const G2 = Object.assign({}, G, { drawn: L.drawn, act: s.type === 'bar' ? s.col : null });
+        const G2 = Object.assign({}, G, { drawn: L.drawn, act: s.type === 'bar' ? s.col : null, gw: 64, gh: 23, big: true });   // 6：大きい グラフ（7：1めもり 24px → 23px。単位を 上に した ぶん）
         if (full) {
             G2.yBox = 'm';
             G2.unitHtml = passed(kU) ? `（${G.unit}）` : `（<span class="ph-u${act(kU) ? ' act' : ''}"></span>）`;
-            G2.titleHtml = passed(kT) ? G.title : `<span class="ph-t${act(kT) ? ' act' : ''}"></span>`;
+            const tw = (L.titleOpts || []).map(t => `<span class="ph-in">${t}</span>`).join('');   // 5：表題の らんの 幅（えらぶ 表題の いちばん 長い もの）
+            G2.titleHtml = passed(kT) ? `<span class="ph-t done">${tw}<span>${G.title}</span></span>` : `<span class="ph-t${act(kT) ? ' act' : ''}">${tw}</span>`;
         }
         return drawTable(G, M) + graphHtml(G2, s, M);
     };
@@ -1275,6 +1370,7 @@ const BUN_GEN = {
         const total = vals.reduce((a, b) => a + b, 0);
         const L = bunNew();
         L.useBox = true; L.hintTall = true;
+        L.mainW = 164;   // 5：1024px で はみ出さない ように（もとは 168）
         named.forEach((x, i) => addSlot(L, 's' + i, x[1], 'sei', `${x[0]}の 人数を 表に 書きましょう。`, { box: SEI_LEGEND, mark: { hl: ['t_' + x[0]], sei: [x[0]] } }));
         addSlot(L, 's3', sumO, 'sei', 'その他の 人数を 表に 書きましょう。', { box: others.map(x => x[0]).join(' ＋ '), mark: { hl: others.map(x => 't_' + x[0]) } });
         addSlot(L, 's4', total, 'gokei', '合計の 人数を 表に 書きましょう。', { box: `${vals.join(' ＋ ')}　＝　□`, mark: { hl: ['s0', 's1', 's2', 's3'] } });
@@ -1293,16 +1389,49 @@ const BUN_GEN = {
         L.sig = JSON.stringify([named, others, order]);
         return L;
     },
+    // 12：正の字で数える：1人ずつ 出る おかしの 行を クリックして 1画ずつ 書く → 人数を 数字で 書く。ヒント＝正の字の 1〜5（書く 順）
+    fa3: f => {
+        let names, seq;
+        if (f) {
+            names = ['チョコレート', 'グミ', 'クッキー', 'ラムネ'];
+            seq = [1, 0, 2, 0, 3, 1, 0, 2, 1, 0, 3, 2, 1, 0];
+        } else {
+            let cnt0, sum;
+            do { cnt0 = [rnd(1, 8), rnd(1, 8), rnd(1, 8), rnd(1, 8)]; sum = cnt0.reduce((a, b) => a + b, 0); } while (sum < 12 || sum > 20);
+            names = shuffle(OKASHI).slice(0, 4);
+            seq = shuffle(cnt0.flatMap((c, r) => Array(c).fill(r)));
+        }
+        const cnt = names.map((nm, r) => seq.filter(x => x === r).length);
+        const L = bunNew();
+        L.useBox = true; L.hintTall = true;
+        L.mainW = 220;
+        L.sideH = 110;   // 右の らんの 下の カードの 高さ（はじめから 取っておく）
+        L.tally = names.map(() => 0);
+        L.q = 'すきな おかしを 1人ずつ 聞きました。正の字で 数えましょう。';
+        seq.forEach((r, i) => L.steps.push({ tally: { row: r, idx: i, total: seq.length, name: names[r],
+            msg: '出てきた おかしの 行を クリックして、1画 書きましょう。', box: SEI_LEGEND } }));
+        names.forEach((nm, r) => addSlot(L, 'n' + r, cnt[r], 'sei', `${nm}の 人数を 数字で 書きましょう。`, { box: SEI_LEGEND }));
+        L.fig = (s, M) => tableHtml('すきなおかしと人数', ['しゅるい', '正の字', '人数（人）'],
+            names.map((nm, r) => [nm, { v: seiHtml(L.tally[r]), cls: 'sei-td' }, { slot: 'n' + r }]), s.type === 'tally' ? 'tally-on' : '');
+        L.side = (s, M) => s.type === 'tally' ? `<div class="tl-card" style="width:${L.mainW}px"><div class="tl-no">${s.item.idx + 1}人め ／ ${s.item.total}人</div>` +
+            `<div class="tl-name">${s.item.name}</div></div>` : '';
+        L.ansHtml = '答え　' + names.map((nm, r) => `${nm} ${cnt[r]}人`).join('　');
+        L.sig = JSON.stringify([names, seq]);
+        return L;
+    },
 
     // ---- グラフを読む（テストの 大問2）----
-    // ③ 1めもり：ヒント＝0から 5めもりに 1〜5 ＋「5めもり ＝ 10人」
+    // ③ 1めもり：ヒント＝5めもり ぶんを 取り出した 図 ＋ その 上に「5めもり ＝ 10人」（8）
     fb1: f => {
         const G = f ? TEST_G2() : makeGraph(rnd(3, 4), pick([1, 2, 5, 10]));
         const L = bunNew();
         L.useBox = true;
         L.q = `この ぼうグラフの 1めもりは、何${G.unit}を 表して いますか。`;
-        addLine(L, () => [tN(addSlot(L, 'an', G.g, 'memori', '1めもりの 大きさを 入れよう。', { box: `5めもり　＝　${G.g * 5}${G.unit}`, mark: { count: true } })), tX(G.unit)]);
-        L.fig = (s, M) => graphHtml(Object.assign({ color: 'yg' }, G), s, M);
+        addLine(L, () => [tN(addSlot(L, 'an', G.g, 'memori', '1めもりの 大きさを 入れよう。', { mark: { piece: true } })), tX(G.unit)]);
+        L.fig = (s, M) => graphHtml(Object.assign({ color: 'yg', gw: 56, gh: 23, big: true }, G), s, M);
+        L.side = (s, M) => M.piece ? `<div class="pc"><div class="pc-lab">5めもり　＝　${G.g * 5}${G.unit}</div>` +
+            `<div class="pc-body"><div class="pc-y" style="height:115px"><span style="bottom:115px">${G.g * 5}</span><span style="bottom:0">0</span></div>` +
+            `<div class="pc-plot" style="width:28px;height:115px"></div></div></div>` : '';   // 8：5めもり（23px × 5）。10：横幅は グラフの マス 1つぶん（1列 56px の 半分）
         L.ansHtml = `答え　${G.g}${G.unit}`;
         L.sig = JSON.stringify(G);
         return L;
@@ -1314,8 +1443,8 @@ const BUN_GEN = {
         const L = bunNew();
         L.useBox = true;
         L.q = `${G.cats[k]}の 人数は、何${G.unit}ですか。`;
-        addLine(L, () => [tN(addSlot(L, 'an', G.vals[k], 'yomu', `${G.cats[k]}の 人数を 入れよう。`, { box: `1めもり　＝　${G.g}${G.unit}`, mark: { yall: true, tops: [k] } })), tX(G.unit)]);
-        L.fig = (s, M) => graphHtml(Object.assign({ color: 'yg' }, G), s, M);
+        addLine(L, () => [tN(addSlot(L, 'an', G.vals[k], 'yomu', `${G.cats[k]}の 人数を 入れよう。`, { box: `1めもり　＝　${G.g}${G.unit}`, mark: { tops: [k] } }   /* 11：めもりの 赤い 数（yall）は 出さない */)), tX(G.unit)]);
+        L.fig = (s, M) => graphHtml(Object.assign({ color: 'yg', gw: 56, gh: 23, big: true }, G), s, M);
         L.ansHtml = `答え　${G.vals[k]}${G.unit}`;
         L.sig = JSON.stringify(G) + k;
         return L;
@@ -1329,8 +1458,8 @@ const BUN_GEN = {
         L.useBox = true;
         L.q = `いちばん 人数が ${most ? '多い' : '少ない'} ${G.noun}は 何ですか。`;
         L.keep = addChoice(L, { opts: G.cats.slice(), expect: ex, kind: 'dai', cols: 2,
-            msg: `いちばん 人数が ${most ? '多い' : '少ない'} ${G.noun}を えらびましょう。`, box: `いちばん ${most ? '長い' : '短い'} ぼう`, mark: { tops: 'all' } });
-        L.fig = (s, M) => graphHtml(Object.assign({ color: 'yg' }, G), s, M);
+            msg: `いちばん 人数が ${most ? '多い' : '少ない'} ${G.noun}を えらびましょう。`, box: `いちばん ${most ? '長い' : '短い'} ぼう`, mark: { tops: [ex] } });   // 11：点線は 答えの ぼう だけ
+        L.fig = (s, M) => graphHtml(Object.assign({ color: 'yg', gw: 56, gh: 23, big: true }, G), s, M);
         L.ansHtml = `答え　${G.cats[ex]}`;
         L.sig = JSON.stringify(G) + most;
         return L;
@@ -1352,9 +1481,59 @@ const BUN_GEN = {
         L.q = `${G.cats[si]}の 人数は、${G.cats[bi]}の 人数の 何分の一ですか。`;
         const opt = { box: `${G.vals[si]}　×　□　＝　${G.vals[bi]}`, mark: { vals: [si, bi] } };
         addLine(L, () => [frSlots(L, 'a', 1, r, 'bun', '分母を 入れよう。', '分子を 入れよう。', opt)]);
-        L.fig = (s, M) => graphHtml(Object.assign({ color: 'yg' }, G), s, M);
+        L.fig = (s, M) => graphHtml(Object.assign({ color: 'yg', gw: 56, gh: 23, big: true }, G), s, M);
         L.ansHtml = `答え　${fh(1, r)}`;
         L.sig = JSON.stringify(G) + si + bi;
+        return L;
+    },
+    // 12：ちがい：「○○は △△より 何人 多い（少ない）」。ヒント＝2本の ぼうの 上に 数 ＋「18 − 6 ＝ □」
+    fb6: f => {
+        const G = f ? TEST_G2() : makeGraph(rnd(3, 4), pick([1, 2, 5, 10]));
+        let bi, si;   // 多い ほう・少ない ほう（その他は つかわない）
+        if (f) { bi = 0; si = 2; }
+        else { const ij = shuffle(G.cats.slice(0, -1).map((c, k) => k)).slice(0, 2).sort((a, b) => G.vals[b] - G.vals[a]); bi = ij[0]; si = ij[1]; }
+        const more = f ? true : rnd(0, 1) === 1;
+        const d = G.vals[bi] - G.vals[si];
+        const L = bunNew();
+        L.useBox = true;
+        L.q = more ? `${G.cats[bi]}は、${G.cats[si]}より 何${G.unit} 多いですか。` : `${G.cats[si]}は、${G.cats[bi]}より 何${G.unit} 少ないですか。`;
+        addLine(L, () => [tN(addSlot(L, 'an', d, 'sa', 'ちがいを 入れよう。', { box: `${G.vals[bi]}　−　${G.vals[si]}　＝　□`, mark: { vals: [bi, si] } })), tX(G.unit)]);
+        L.fig = (s, M) => graphHtml(Object.assign({ color: 'yg', gw: 56, gh: 23, big: true }, G), s, M);
+        L.ansHtml = `答え　${d}${G.unit}`;
+        L.sig = JSON.stringify(G) + bi + si + more;
+        return L;
+    },
+    // 12：横向きの グラフ：人数を読む・いちばん多い／少ない・ちがい の どれか（ヒントは たて向きと 同じ 考え方）
+    fb7: f => {
+        const G = f ? { title: 'すきなスポーツと人数', noun: 'スポーツ', head: 'しゅるい', unit: '人', cats: ['サッカー', 'なわとび', '野球', 'その他'], vals: [14, 10, 6, 8], g: 2 }
+                    : makeGraph(rnd(3, 4), pick([1, 2, 5, 10]));
+        const kind = f ? 0 : rnd(0, 2);
+        const L = bunNew();
+        L.useBox = true;
+        L.mainW = 230;   // 横向きの グラフは 横に 長い ので、右の らんを せまく
+        if (kind === 0) {
+            const k = f ? 1 : rnd(0, G.cats.length - 1);
+            L.q = `${G.cats[k]}の 人数は、何${G.unit}ですか。`;
+            addLine(L, () => [tN(addSlot(L, 'an', G.vals[k], 'yomu', `${G.cats[k]}の 人数を 入れよう。`, { box: `1めもり　＝　${G.g}${G.unit}`, mark: { tops: [k] } })), tX(G.unit)]);
+            L.ansHtml = `答え　${G.vals[k]}${G.unit}`;
+            L.sig = JSON.stringify(G) + 'y' + k;
+        } else if (kind === 1) {
+            const most = rnd(0, 1) === 1;
+            const vs = G.vals, ex = vs.indexOf(most ? Math.max(...vs) : Math.min(...vs));
+            L.q = `いちばん 人数が ${most ? '多い' : '少ない'} ${G.noun}は 何ですか。`;
+            L.keep = addChoice(L, { opts: G.cats.slice(), expect: ex, kind: 'dai', cols: 2,
+                msg: `いちばん 人数が ${most ? '多い' : '少ない'} ${G.noun}を えらびましょう。`, box: `いちばん ${most ? '長い' : '短い'} ぼう`, mark: { tops: [ex] } });
+            L.ansHtml = `答え　${G.cats[ex]}`;
+            L.sig = JSON.stringify(G) + 'd' + most;
+        } else {
+            const ij = shuffle(G.cats.slice(0, -1).map((c, k) => k)).slice(0, 2).sort((a, b) => G.vals[b] - G.vals[a]);
+            const bi = ij[0], si = ij[1], d = G.vals[bi] - G.vals[si];
+            L.q = `${G.cats[bi]}は、${G.cats[si]}より 何${G.unit} 多いですか。`;
+            addLine(L, () => [tN(addSlot(L, 'an', d, 'sa', 'ちがいを 入れよう。', { box: `${G.vals[bi]}　−　${G.vals[si]}　＝　□`, mark: { vals: [bi, si] } })), tX(G.unit)]);
+            L.ansHtml = `答え　${d}${G.unit}`;
+            L.sig = JSON.stringify(G) + 's' + bi + si;
+        }
+        L.fig = (s, M) => hGraphHtml(G, s, M);
         return L;
     },
 
@@ -1372,6 +1551,7 @@ const BUN_GEN = {
         const ar = f ? 0 : rnd(0, 2), ac = f ? 1 : rnd(0, 2);
         const L = bunNew();
         L.useBox = true;
+        L.mainW = 230;
         addSlot(L, 'a', T.rowT[ar], 'gokei', '表の（あ）に 入る 数を 書きましょう。', { box: `${T.v[ar].join(' ＋ ')}　＝　□`, mark: { hl: [0, 1, 2].map(c => `r${ar}c${c}`) } });
         addSlot(L, 'i', T.colT[ac], 'gokei', '表の（い）に 入る 数を 書きましょう。', { box: `${T.v.map(r => r[ac]).join(' ＋ ')}　＝　□`, mark: { hl: [0, 1, 2].map(r => `r${r}c${ac}`) } });
         addSlot(L, 'u', T.all, 'gokei', '表の（う）に 入る 数を 書きましょう。', { box: `${T.colT.join(' ＋ ')}　＝　□`, mark: { hl: ['t0', 't1', 't2'] } });
@@ -1389,6 +1569,7 @@ const BUN_GEN = {
         const T = makeTown(f);
         const L = bunNew();
         L.useBox = true;
+        L.mainW = 230;
         L.q = `表の ${LB('う')} に 入る 数は、何を 表して いますか。`;
         const ok = '3年生 全体の 人数';
         const co = shuffle([ok, `${townWord(T.towns[0])}に 住んでいる 人数`, '3組の 人数', '1組と 2組の 人数']);
@@ -1410,6 +1591,7 @@ const BUN_GEN = {
         else { q = `${c + 1}組の 人数は、全部で 何人ですか。`; val = T.colT[c]; hl = ['ch' + c, 'rht']; box = `${c + 1}組　の　合計`; }
         const L = bunNew();
         L.useBox = true;
+        L.mainW = 230;
         L.q = q;
         addLine(L, () => [tN(addSlot(L, 'an', val, 'hyou', '表から 読んで 入れよう。', { box: box, mark: { hl: hl } })), tX('人')]);
         L.fig = (s, M) => townTable(T, M, {});
@@ -1454,8 +1636,7 @@ function nlHtml(nl) {
 }
 // 「ランダム」の小タブ：まぜるモード
 const BUN_RANDOM = {
-    fb5: ['fb1', 'fb2', 'fb3', 'fb4'],
-    fd4: ['fd1', 'fd2', 'fd3']
+    fb5: ['fb1', 'fb2', 'fb3', 'fb4', 'fb6', 'fb7']   // 12：ちがい・横向きも まぜる
 };
 // まちがえた所ごとのアドバイス（はなまるのあとに出す）。キーは ▢・えらぶ・ぼうを かく 手順の kind
 const BUN_ADVICE = {
@@ -1466,12 +1647,19 @@ const BUN_ADVICE = {
     dai:    'ぼうの 長さを くらべよう！',
     bun:    '何こ分か 考えよう！',
     kaku:   'めもりを 数えて かこう！',
-    hyou:   '表の たてと 横を たしかめよう！'
+    hyou:   '表の たてと 横を たしかめよう！',
+    sa:     'ひき算で ちがいを もとめよう！',
+    tally:  '名前を よく 見て、その 行に 書こう！'
 };
 
 // =====================================================================
 // ▲ 書きかえるのはここまで（テストの練習の設定は、下の ①せってい）▲
 // =====================================================================
+
+// --- 4：答えを 入れてから 正誤判定までの 間（ミリ秒）。まっている あいだは 入力しない ---
+const JUDGE_MS = 500;
+let judging = false;      // 判定を まっている あいだ true
+let judgeLay = null;      // まっている 問題（とちゅうで「次へ」を おしたら 判定しない）
 
 // --- 問題と状態 ---
 let bunLay = null;        // 1問ぶん（bunNew() の形）
@@ -1508,7 +1696,8 @@ function generateStates() {
                     states.push({
                         text: sl.msg, type: 'input', targetCell: `${st.slot}_${i}`,
                         expect: ((c) => () => Number(c))(ch), kind: sl.kind, hint: sl.hint, uh: sl.uh, ring: sl.ring,
-                        box: sl.box, mark: sl.mark, markKey: 'slot:' + st.slot   // ヒントの式と印（同じ ▢ の あいだは 残す）
+                        box: sl.box, mark: sl.mark, markKey: 'slot:' + st.slot,  // ヒントの式と印（同じ ▢ の あいだは 残す）
+                        slot: st.slot   // 4：▢の 名前（数を ぜんぶ 入れてから 判定する）
                     });
                 });
             } else if (st.choice) {
@@ -1519,6 +1708,10 @@ function generateStates() {
                 // ぼうを かく（ぼうグラフの 列を クリック）。ヒントは ぼうを かく あいだ ずっと 残す（markKey が 同じ）
                 const b = st.bar;
                 states.push({ text: b.msg, type: 'bar', col: b.col, expect: b.cells, kind: b.kind, box: b.box, mark: b.mark, markKey: 'bar' });
+            } else if (st.tally) {
+                // 12：正の字で 数える（行を クリックして 1画）。1人 ＝ 1手順。ヒントは 数える あいだ ずっと 残す（markKey が 同じ）
+                const t = st.tally;
+                states.push({ text: t.msg, type: 'tally', expect: t.row, kind: 'tally', item: t, box: t.box, mark: {}, markKey: 'tally' });
             } else if (st.yk) {
                 // 約分：分子・分母の数を記録しておき、約分できるときだけ手順を1つ足す（中で 何で→分母→分子 と進む）
                 const yk = st.yk;
@@ -1639,7 +1832,8 @@ function slotHtml(id, extra, attr) {
     const cls = active ? 'active' : (shown >= idxs.length && idxs.length ? 'filled' : '');
     const len = sl.val.length;
     const wide = (len >= 2) ? ` style="min-width: calc(${len}ch + 18px);"` : '';
-    return `<span class="fr-slot ${cls}${extra ? ' ' + extra : ''}"${attr || ` id="slot-${id}"`}${wide}>${sl.val.slice(0, shown)}</span>`;
+    const txt = (L.pend && L.pend.slot === id) ? sl.val.slice(0, shown) + L.pend.txt : sl.val.slice(0, shown);   // 4：判定まちの 数も 見せる
+    return `<span class="fr-slot ${cls}${extra ? ' ' + extra : ''}"${attr || ` id="slot-${id}"`}${wide}>${txt}</span>`;
 }
 const bunVal = v => (v && typeof v === 'object' && v.slot) ? slotHtml(v.slot) : v;
 
@@ -1822,8 +2016,17 @@ document.getElementById('bun-choices').addEventListener('click', e => {
     const s = states[state];
     const i = Number(b.dataset.i);
     if (s.type === 'choice') {
-        if (i === s.expect) { playSound('click'); state++; updateUI(); }
-        else handleWrong(b.id);
+        // 4：えらんだ ボタンを 0.5秒 見せてから 判定する
+        if (judging) return;
+        judging = true; judgeLay = bunLay;
+        b.classList.add('picked');
+        playSound('click');
+        setTimeout(() => {
+            if (judgeLay !== bunLay) return;
+            judging = false;
+            if (i === s.expect) { state++; updateUI(); }
+            else { b.classList.remove('picked'); handleWrong(b.id); }
+        }, JUDGE_MS);
     } else if (s.type === 'choices') {
         if (!s.expect.includes(i)) { handleWrong(b.id); return; }
         if (!selectedCells.includes('ch' + i)) {
@@ -1858,6 +2061,7 @@ function updateUI() {
     document.getElementById('op-pad').classList.toggle('visible', OP_PAD_MODES.includes(mode) && s.type === 'input');
 
     drawBun(s);
+    bunFixTop();   // 2：右の らんが 長い 問題でも 板の 高さ（400px）に 収まる ように、上の 位置を 1回だけ 合わせる
     fitScreen();
     if (s.type === 'finish') {
         document.getElementById('instruction').innerHTML = answerText();
@@ -1996,16 +2200,24 @@ document.querySelectorAll('.num-btn').forEach(btn => {
         const s = states[state];
         if (s.type === 'yakubun') { ykKey(btn.dataset.val); return; }   // 約分
         if (s.type === 'input') {
-            const raw = btn.dataset.val;
-            // 数字は数として、小数点や ×÷＋− は文字のまま持つ
-            const val = /^[0-9]$/.test(raw) ? parseInt(raw, 10) : raw;
-            if (val === s.expect()) {
-                playSound('click');
-                state++;
-                updateUI();
-            } else {
-                handleWrong('numpad');
-            }
+            // 4：▢の 数を ぜんぶ 入れてから、0.5秒 あけて 判定する（まっている あいだは 入れない）
+            if (judging) return;
+            const L = bunLay, sl = L.slots[s.slot];
+            const rest = sl.val.slice(L.slotStates[s.slot].indexOf(state));   // この ▢ で まだ 入れていない 数
+            if (!L.pend || L.pend.slot !== s.slot) L.pend = { slot: s.slot, txt: '' };
+            L.pend.txt += btn.dataset.val;
+            playSound('click');
+            if (L.pend.txt.length < rest.length) { updateUI(); return; }
+            judging = true; judgeLay = L;
+            updateUI();
+            setTimeout(() => {
+                if (judgeLay !== bunLay) return;
+                judging = false;
+                const typed = L.pend.txt;
+                L.pend = null;
+                if (typed === rest) { state += rest.length; updateUI(); }
+                else { updateUI(); handleWrong('numpad'); }
+            }, JUDGE_MS);
         }
     });
 });
@@ -2107,7 +2319,37 @@ function bunPaint(s) {
     if (L.useBox) document.getElementById('bun-hint').innerHTML = (on && s.box) ? s.box : '';
     panel.classList.toggle('sei-all', !!M.seiAll);
     panel.classList.toggle('has-fig', !!L.fig);
-    document.getElementById('bun-fig').innerHTML = L.fig ? L.fig(s, M) : '';
+    const fig = document.getElementById('bun-fig'), main = document.getElementById('bun-main');
+    fig.innerHTML = L.fig ? L.fig(s, M) : '';
+    const pc = document.getElementById('bun-piece');   // 8：1めもり の ヒントの 図（場所は いつも 取っておく）
+    pc.style.display = L.side ? 'block' : 'none';
+    pc.style.height = L.sideH ? L.sideH + 'px' : '';   // 12：取っておく 高さを 問題ごとに かえられる（ふつうは 168px）
+    pc.innerHTML = L.side ? L.side(s, M) : '';
+    // 6：グラフを かく 問題（PC）：表の 下に えらぶボタン、右に 大きい グラフ。ヒントの 式は 指示の らんの 右に 重ねる
+    const draw = L.layout === 'draw' && window.innerWidth > 600;
+    panel.classList.toggle('lay-draw', draw);
+    const dh = document.getElementById('draw-hint');
+    if (dh) dh.remove();
+    if (draw && on && s.box) document.getElementById('instruction').insertAdjacentHTML('beforeend', `<div id="draw-hint">${s.box}</div>`);
+    // 2：右の らんの 幅と、図・右の らんの 上の 位置を 1問の あいだ 固定する（ヒント・ボタン・答えが 出ても ぶれない）
+    if (window.innerWidth > 600 && !draw) {
+        main.style.width = L.fig ? (L.mainW || 260) + 'px' : '';
+        if (L.top === undefined && L.fig) L.top = Math.max(0, (360 - fig.offsetHeight) / 2);   // 板の 中の 高さ 360px の まん中に 図（1問めの 最初に きめる）
+        else if (L.top === undefined) L.top = Math.max(0, (360 - main.offsetHeight) / 2);   // 図が ない 問題は はじめの 高さで きめる
+        fig.style.marginTop = main.style.marginTop = L.top + 'px';
+    } else {
+        main.style.width = fig.style.marginTop = main.style.marginTop = '';
+    }
+}
+
+// 2：1問の 最初の 画面で、右の らん（えらぶボタンまで 入れた 高さ）が 板に 収まる ように 上の 位置を 合わせる（このあとは 動かさない）
+function bunFixTop() {
+    const L = bunLay;
+    if (!L || L.topFixed || window.innerWidth <= 600 || L.top === undefined) return;
+    L.topFixed = true;
+    const fig = document.getElementById('bun-fig'), main = document.getElementById('bun-main');
+    L.top = Math.max(0, Math.min(L.top, 360 - main.offsetHeight));
+    fig.style.marginTop = main.style.marginTop = L.top + 'px';
 }
 
 // ぼうを かく：列の 上で マウスを うごかすと 高さが 見える。クリック（タップ）で きめる
@@ -2121,19 +2363,20 @@ function barPick(e) {
     const rows = Number(plot.dataset.rows), cols = Number(plot.dataset.cols);
     const col = Math.floor((e.clientX - left) / cw * cols);
     const h = Math.max(1, Math.min(rows, Math.round((top + ch - e.clientY) / ch * rows)));
-    return { col: col, h: h };
+    return { col: col, h: h, gh: Number(plot.dataset.gh) || GH0 };   // 6：1めもりの 高さ（px）
 }
 const figEl = document.getElementById('bun-fig');
 figEl.addEventListener('mousemove', e => {
     const s = states[state];
     const prev = figEl.querySelector('.bg-prev');
-    if (!prev || !s || s.type !== 'bar') return;
+    if (!prev || !s || s.type !== 'bar' || judging) return;   // 4：判定を まっている あいだは 高さを かえない
     const p = barPick(e);
     if (!p || p.col !== s.col) { prev.style.display = 'none'; return; }
     prev.style.display = 'block';
-    prev.style.height = (p.h * GH) + 'px';
+    prev.style.height = (p.h * p.gh) + 'px';
 });
 figEl.addEventListener('mouseleave', () => {
+    if (judging) return;
     const prev = figEl.querySelector('.bg-prev');
     if (prev) prev.style.display = 'none';
 });
@@ -2141,9 +2384,35 @@ figEl.addEventListener('click', e => {
     const s = states[state];
     if (!s || s.type !== 'bar') return;
     const p = barPick(e);
-    if (!p || p.col !== s.col) return;
-    if (p.h === s.expect) { bunLay.drawn[s.col] = p.h; playSound('click'); state++; updateUI(); }
-    else handleWrong('bun-fig');
+    if (!p || p.col !== s.col || judging) return;
+    // 4：クリックした 高さの ぼうを 0.5秒 見せてから 判定する
+    const prev = figEl.querySelector('.bg-prev');
+    if (prev) { prev.style.display = 'block'; prev.style.height = (p.h * p.gh) + 'px'; }
+    judging = true; judgeLay = bunLay;
+    playSound('click');
+    setTimeout(() => {
+        if (judgeLay !== bunLay) return;
+        judging = false;
+        if (p.h === s.expect) { bunLay.drawn[s.col] = p.h; state++; updateUI(); }
+        else { if (prev) prev.style.display = 'none'; handleWrong('bun-fig'); }
+    }, JUDGE_MS);
+});
+// 12：正の字で 数える：表の 行を クリック（タップ）すると、0.5秒 見せてから 判定。合って いれば その 行に 1画
+figEl.addEventListener('click', e => {
+    const s = states[state];
+    if (!s || s.type !== 'tally' || judging) return;
+    const tr = e.target.closest('.tally-on tr');
+    if (!tr || tr.rowIndex < 1) return;
+    const r = tr.rowIndex - 1;
+    tr.classList.add('t-pick');
+    judging = true; judgeLay = bunLay;
+    playSound('click');
+    setTimeout(() => {
+        if (judgeLay !== bunLay) return;
+        judging = false;
+        if (r === s.expect) { bunLay.tally[r]++; state++; updateUI(); }
+        else { tr.classList.remove('t-pick'); handleWrong('bun-fig'); }
+    }, JUDGE_MS);
 });
 
 // ヒントを もう一度 おしたとき：出ている ヒントを 全部 消す
@@ -2212,6 +2481,7 @@ Object.values(GROUP_SUB).forEach(id => {
 // =====================================================================
 function initGame() {
     mode = currentMode;
+    judging = false; judgeLay = null;   // 4：判定まちは やめる
     chal.missNow = 0;   // 10問チャレンジ：この問題でまちがえた回数
     // いまのモードの小タブだけ出す
     Object.values(GROUP_SUB).forEach(id => {
@@ -2332,9 +2602,7 @@ window.TEST_SETTEI = {
       { no:'大問2②', mode:'fb2', name:'人数を読む' },
       { no:'大問2③', mode:'fb3', name:'いちばん多い・少ない' },
       { no:'大問2④', mode:'fb4', name:'何分の一' },
-      { no:'大問3',   mode:'fc2', name:'グラフをしあげる' },
-      { no:'大問4①', mode:'fd1', name:'合計をもとめる' },
-      { no:'大問4②', mode:'fd2', name:'何を表す' } ] }
+      { no:'大問3',   mode:'fc2', name:'グラフをしあげる' } ] }
   ],
   parts: { after:'#chal-bar', next:'#test-skip', hint:'#btn-hint', tabs:'#mode-tabs,.level-wrap', chalBtn:'#btn-challenge' }
 };
